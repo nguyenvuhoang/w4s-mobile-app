@@ -811,7 +811,7 @@ const SelectParticipantsScreen = () => {
               {t("selection.disclosure_title", { defaultValue: "Quyền truy cập Danh bạ" })}
             </CustomText>
             <CustomText style={[styles.disclosureText, { color: colors.icon }]}>
-              {t("selection.disclosure_desc", { defaultValue: "W4S Mobile cần quyền truy cập danh bạ để bạn dễ dàng tìm kiếm và chọn người tham gia giao dịch (như chia hóa đơn, chuyển tiền). Chúng tôi chỉ xử lý danh bạ trên thiết bị của bạn và cam kết không lưu trữ hoặc tải danh bạ của bạn lên bất kỳ máy chủ nào." })}
+              {t("selection.disclosure_desc", { defaultValue: "W4S Mobile cần quyền truy cập danh bạ để bạn dễ dàng tìm kiếm và chọn người tham gia giao dịch (như chia hóa đơn, ghi chép giao dịch chung). Chúng tôi chỉ xử lý danh bạ trên thiết bị của bạn và cam kết không lưu trữ hoặc tải danh bạ của bạn lên bất kỳ máy chủ nào." })}
             </CustomText>
             <View style={styles.disclosureFooter}>
               <TouchableOpacity

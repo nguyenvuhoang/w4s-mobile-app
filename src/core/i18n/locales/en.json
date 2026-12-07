@@ -343,7 +343,7 @@
     "slide1_title": "Smart Budgeting",
     "slide1_desc": "Create monthly budgets, track spending and save more effectively.",
     "slide2_title": "Optimize Your Finances",
-    "slide2_desc": "Link bank accounts, credit cards and more for seamless tracking. Get real-time updates and control your finances.",
+    "slide2_desc": "Track your wallets, budgets, and daily expenses in one place. Get clear insights and stay in control of your finances.",
     "slide3_title": "Take Control",
     "slide3_desc": "Welcome to W4S! Your personal finance companion. Control your money with ease and more."
   },
@@ -1161,7 +1161,7 @@
     "generalClientError": "Invalid request. Please try again.",
     "generalServerError": "Server error. Please try again later.",
     "unknownError": "Unknown error",
-    "SYS_BANK_INACTIVE": "Bank system is currently inactive.",
+    "SYS_BANK_INACTIVE": "Service is temporarily unavailable.",
     "biometric": {
       "noBiometric": "Biometric authentication is not supported or set up on this device.",
       "noSession": "Session expired. Please log in again.",

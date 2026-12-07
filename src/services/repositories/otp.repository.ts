@@ -47,17 +47,4 @@ export const otpRepository = {
       true
     );
   },
-
-  async verifySmartOTP(payload: {
-    usercode: string;
-    otpcode: string;
-    purpose: string;
-  }): Promise<BaseResponseModel> {
-    return await apiService.executeWorkflow(
-      WORKFLOWCODE.WF_MB_VERIFY_SMSOTP,
-      payload,
-      false,
-      true
-    );
-  },
 };

@@ -387,7 +387,7 @@ export const useSettingService = () => {
     const appLink = Platform.OS === "ios" ? iosLink : androidLink;
 
     try {
-      const shareMessage = `Check out our mobile banking app: ${appLink}`;
+      const shareMessage = `Check out W4S Mobile personal finance app: ${appLink}`;
       await Share.share({
         message: shareMessage,
         title: "Share App Link",

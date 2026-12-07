@@ -45,14 +45,14 @@ export default () => {
           CFBundleDisplayName: "W4S Mobile",
           CFBundleShortVersionString: versionName,
           CFBundleVersion: `${versionCode}`,
-          CFBundleKeywords: ["ngân hàng", "tài chính", "banking", "finance"],
+          CFBundleKeywords: ["tài chính cá nhân", "quản lý chi tiêu", "personal finance", "expense tracker"],
           CFBundleCategory: "Finance",
           NSCameraUsageDescription:
-            "W4S Mobile uses the camera to scan payment QR codes and to capture photos for identity verification (KYC).",
+            "W4S Mobile uses the camera to capture photos of receipts and invoices to record personal expenses.",
           NSPhotoLibraryUsageDescription:
-            "W4S Mobile needs access to your photos when you upload profile images or documents for verification.",
+            "W4S Mobile needs access to your photos to upload your profile picture and attach receipt images to transactions.",
           NSLocationWhenInUseUsageDescription:
-            "W4S Mobile uses your location to show nearby branches/ATMs and to help protect your account from fraud.",
+            "W4S Mobile uses your location to tag transaction locations and show nearby places on the map.",
           NSContactsUsageDescription:
             "W4S Mobile needs access to your contacts to select transaction participants.",
           ...(isDevSimulator
@@ -188,7 +188,7 @@ export default () => {
           "react-native-vision-camera",
           {
             cameraPermissionText:
-              "W4S Mobile uses the camera to scan payment QR codes and to capture photos for identity verification (KYC).",
+              "W4S Mobile uses the camera to capture photos of receipts and invoices to record personal expenses.",
             enableMicrophonePermission: false,
           },
         ],
@@ -196,9 +196,9 @@ export default () => {
           "expo-location",
           {
             locationAlwaysAndWhenInUsePermission:
-              "W4S Mobile uses your location to select transaction locations and show nearby branches/ATMs.",
+              "W4S Mobile uses your location to tag transaction locations and show nearby places on the map.",
             locationWhenInUsePermission:
-              "W4S Mobile uses your location to select transaction locations and show nearby branches/ATMs.",
+              "W4S Mobile uses your location to tag transaction locations and show nearby places on the map.",
           },
         ],
         [
