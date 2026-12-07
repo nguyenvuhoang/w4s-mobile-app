@@ -37,7 +37,7 @@ const mockHtmlContent = `
       <li><strong>Account and authentication information:</strong> login ID, OTP verification status, authentication status, session information, token information, and security-related account data.</li>
       <li><strong>Financial and service information:</strong> account-related information, transaction information, service request information, and service usage history.</li>
       <li><strong>Device information:</strong> device ID, operating system, app version, IP address, push notification token, and other technical information required for app operation and security.</li>
-      <li><strong>Camera, QR, and KYC data:</strong> information processed when the user uses QR scanning, identity verification, document capture, or related app features.</li>
+      <li><strong>Camera and photo data:</strong> images captured or selected by the user to scan receipts/invoices, attach photos to expense records, or update their profile avatar.</li>
       <li><strong>Location data:</strong> location information, only if the app provides location-based features and the user grants permission.</li>
       <li><strong>Logs and diagnostics:</strong> crash logs, performance logs, application logs, security logs, and diagnostic information.</li>
     </ul>
@@ -45,8 +45,8 @@ const mockHtmlContent = `
     <h2>2. How We Use Information</h2>
     <p>We use the information collected through the W4S mobile application for the following purposes:</p>
     <ul>
-      <li>To provide digital financial services, loan/service request features, account management, and related application features.</li>
-      <li>To authenticate users, verify identity, manage sessions, and protect user accounts.</li>
+      <li>To provide personal finance tracking, budgeting, expense management, and related application features.</li>
+      <li>To authenticate users, manage sessions, and protect user accounts.</li>
       <li>To process transactions, service requests, notifications, confirmations, and other user-initiated actions.</li>
       <li>To send OTP, push notifications, alerts, security messages, service messages, and other important communications.</li>
       <li>To improve application performance, reliability, security, functionality, and user experience.</li>
@@ -57,7 +57,7 @@ const mockHtmlContent = `
     <h2>3. Data Sharing</h2>
     <p>
       We do not sell user personal data. User data may be shared with authorized service providers, technology partners,
-      payment or financial institutions, infrastructure providers, regulators, law enforcement agencies, courts, auditors,
+      infrastructure providers, regulators, law enforcement agencies, courts, auditors,
       or legal authorities where such sharing is necessary for service operation, transaction processing, security, compliance,
       legal obligations, audit, dispute resolution, or fraud prevention.
     </p>
@@ -119,7 +119,7 @@ const mockHtmlContent = `
       or other device permissions depending on the features used.
     </p>
     <p>
-      Permissions are requested only when required for related app features, such as QR scanning, identity verification,
+      Permissions are requested only when required for related app features, such as receipt/invoice scanning, attaching transaction photos,
       security authentication, notification delivery, or location-based services. Users may manage app permissions through
       their device settings. Some app features may not function properly if required permissions are disabled.
     </p>

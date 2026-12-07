@@ -343,7 +343,7 @@
     "slide1_title": "Ngân sách thông minh",
     "slide1_desc": "Lập ngân sách hàng tháng, theo dõi chi tiêu và tiết kiệm hiệu quả hơn.",
     "slide2_title": "Tối ưu hóa tài chính của bạn",
-    "slide2_desc": "Liên kết tài khoản ngân hàng, thẻ tín dụng và nhiều hơn nữa để theo dõi liền mạch. Nhận cập nhật theo thời gian thực và kiểm soát tài chính của bạn.",
+    "slide2_desc": "Quản lý các ví, ngân sách và chi tiêu hàng ngày tập trung tại một nơi. Nhận báo cáo trực quan và kiểm soát tài chính cá nhân hiệu quả.",
     "slide3_title": "Nắm quyền kiểm soát tài chính",
     "slide3_desc": "Chào mừng đến với W4S! Người bạn đồng hành tài chính cá nhân của bạn. Kiểm soát tiền bạc của bạn một cách dễ dàng và hơn thế."
   },
@@ -813,7 +813,7 @@
     "permission_needed_desc": "Vui lòng cấp quyền truy cập danh bạ để tìm kiếm và chọn nhanh người tham gia giao dịch.",
     "grant_permission_btn": "Cấp quyền truy cập",
     "disclosure_title": "Quyền truy cập Danh bạ",
-    "disclosure_desc": "W4S Mobile cần quyền truy cập danh bạ để bạn dễ dàng tìm kiếm và chọn người tham gia giao dịch (như chia hóa đơn, chuyển tiền). Chúng tôi chỉ xử lý danh bạ trên thiết bị của bạn và cam kết không lưu trữ hoặc tải danh bạ của bạn lên bất kỳ máy chủ nào.",
+    "disclosure_desc": "W4S Mobile cần quyền truy cập danh bạ để bạn dễ dàng tìm kiếm và chọn người tham gia giao dịch (như chia hóa đơn, ghi chép giao dịch chung). Chúng tôi chỉ xử lý danh bạ trên thiết bị của bạn và cam kết không lưu trữ hoặc tải danh bạ của bạn lên bất kỳ máy chủ nào.",
     "disclosure_agree": "Đồng ý và Tiếp tục",
     "disclosure_cancel": "Để sau"
   },
@@ -1168,7 +1168,7 @@
     "generalClientError": "Yêu cầu không hợp lệ. Vui lòng thử lại.",
     "generalServerError": "Hệ thống đang gặp sự cố. Vui lòng thử lại sau.",
     "unknownError": "Lỗi không xác định",
-    "SYS_BANK_INACTIVE": "Hệ thống ngân hàng tạm thời không hoạt động.",
+    "SYS_BANK_INACTIVE": "Hệ thống tạm thời không hoạt động.",
     "biometric": {
       "noBiometric": "Thiết bị không hỗ trợ sinh trắc học hoặc chưa thiết lập.",
       "noSession": "Phiên làm việc đã hết hạn. Vui lòng đăng nhập lại.",
