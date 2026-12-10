@@ -1,5 +1,5 @@
-export type WalletType = "FIAT" | "TRACKER" | "DEFI";
-
+//export type WalletType = "FIAT" | "TRACKER" | "DEFI";
+export type WalletType = "TRACKER";
 export type WalletStatus = "ACTIVE" | "INACTIVE" | "LOCKED";
 
 export type AccountType = "01" | "02" | "03"; // Income, Expense, Loan

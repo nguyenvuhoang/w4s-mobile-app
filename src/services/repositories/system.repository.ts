@@ -2,18 +2,6 @@ import { WORKFLOWCODE } from "@/constants/WorkflowCode";
 import { apiService, BaseResponseModel } from "@/core/api";
 
 export const systemRepository = {
-  // ===== App =====
-  getAppInfo: async () => {},
-  systemLoadApp: async () => {},
-  reloadCache: async () => {},
-
-  // ===== Language =====
-  fetchTranslations: async () => {},
-  getLanguageVersion: async () => {},
-
-  // ===== Common =====
-  getCommandMenu: async () => {},
-
   /**
    * Update user's default currency
    */

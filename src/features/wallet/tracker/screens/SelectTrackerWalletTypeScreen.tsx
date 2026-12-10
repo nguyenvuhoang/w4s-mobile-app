@@ -1,6 +1,5 @@
 import AppHeader from '@/components/base/AppHeader';
 import CustomText from '@/components/base/CustomText';
-import { useNotification } from '@/contexts/NotificationContext';
 import { useAppTheme } from '@/core/theme/ThemeContext';
 import { hp, normalize } from '@/utils/layout';
 import { Ionicons } from '@expo/vector-icons';
@@ -17,7 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from '../styles/SelectTrackerWalletTypeScreen.styles';
 
 interface TrackerWalletType {
-  id: 'basic' | 'debt' | 'saving';
+  id: 'basic';
   name: string;
   icon: string;
   description: string;
@@ -27,7 +26,6 @@ interface TrackerWalletType {
 const SelectTrackerWalletTypeScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t } = useTranslation();
-  const { showNotification } = useNotification();
   const [selected, setSelected] =
     useState<TrackerWalletType | null>(null);
 
@@ -39,30 +37,11 @@ const SelectTrackerWalletTypeScreen: React.FC = () => {
       description: t('wallet.type_basic_desc'),
       nextRoute: '/(protected)/wallet/tracker/create-basic',
     },
-    {
-      id: 'debt',
-      name: t('wallet.type_debt_name'),
-      icon: 'swap-horizontal-outline',
-      description: t('wallet.type_debt_desc'),
-      nextRoute: '/(protected)/wallet/tracker/create-debt-wallet',
-    },
-    {
-      id: 'saving',
-      name: t('wallet.type_saving_name'),
-      icon: 'trending-up-outline',
-      description: t('wallet.type_saving_desc'),
-      nextRoute: '/(protected)/wallet/tracker/create-saving-wallet',
-    },
   ];
 
   const handleContinue = () => {
     if (!selected) return;
-
-    if (selected.id === 'basic') {
-      router.push(selected.nextRoute);
-    } else {
-      showNotification(t('common.feature_developing'), 'warning');
-    }
+    router.push(selected.nextRoute as any);
   };
 
   return (

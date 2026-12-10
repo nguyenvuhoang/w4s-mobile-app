@@ -164,10 +164,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
     };
   }, [data, formatCurrency]);
 
-  const handleFeatureDeveloping = useCallback(() => {
-    showNotification(t("common.feature_developing"), "warning");
-  }, [showNotification, t]);
-
   const handleCategoryPress = useCallback((category: any) => {
     router.push({
       pathname: '/(protected)/category-detail',
@@ -482,76 +478,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
             </CustomText>
           </View>
         )}
-        {/* Quick Actions */}
-        {/* <View style={styles.quickActions}>
-          <TouchableOpacity
-            style={styles.actionButton}
-            onPress={handleFeatureDeveloping}
-          >
-            <LinearGradient
-              colors={colors.gradianBase}
-              locations={[0, 1]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.actionIcon}
-            >
-              <AppIcon name="system_send" size={normalize(28)} color="#fff" />
-            </LinearGradient>
-            <CustomText style={[styles.actionLabel, { color: colors.text }]}>
-              {t("home.send")}
-            </CustomText>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.actionButton}
-            onPress={handleFeatureDeveloping}
-          >
-            <View style={[styles.actionIcon, { backgroundColor: colors.card }]}>
-              <AppIcon
-                name="system_revice"
-                size={normalize(32)}
-                color={colors.tint}
-              />
-            </View>
-            <CustomText style={[styles.actionLabel, { color: colors.text }]}>
-              {t("home.receive")}
-            </CustomText>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.actionButton}
-            onPress={handleFeatureDeveloping}
-          >
-            <View style={[styles.actionIcon, { backgroundColor: colors.card }]}>
-              <AppIcon
-                name="system_card"
-                size={normalize(24)}
-                color={colors.tint}
-              />
-            </View>
-            <CustomText style={[styles.actionLabel, { color: colors.text }]}>
-              {t("home.card")}
-            </CustomText>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.actionButton}
-            onPress={handleFeatureDeveloping}
-          >
-            <View style={[styles.actionIcon, { backgroundColor: colors.card }]}>
-              <AppIcon
-                name="system_more"
-                size={normalize(24)}
-                color={colors.tint}
-              />
-            </View>
-            <CustomText style={[styles.actionLabel, { color: colors.text }]}>
-              {t("home.add")}
-            </CustomText>
-          </TouchableOpacity>
-        </View>
-        */}
-
         <HomeBanners />
 
         {/* Spending Categories */}

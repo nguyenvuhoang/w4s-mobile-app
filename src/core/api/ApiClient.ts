@@ -405,14 +405,6 @@ class ApiClient {
         }
       }
       const baseResponse = new BaseResponseModel(response.data);
-      if (baseResponse.hasErrors()) {
-        const errorInfo = baseResponse.errors.find((e: any) =>
-          e.info?.includes("SYS_BANK_INACTIVE")
-        );
-        if (errorInfo) {
-          throw new Error(t("errors.SYS_BANK_INACTIVE"));
-        }
-      }
 
       return baseResponse;
     } catch (error: any) {
@@ -432,72 +424,6 @@ class ApiClient {
         console.log("Axios Network Error -> fallback sang fetch:", error);
       }
     }
-
-    /*
-    // Fallback sang fetch
-    try {
-      const controller = new AbortController();
-      const id = setTimeout(() => controller.abort(), timeout);
-      const customHeaders = await this.getHeaders();
-      const stringHeaders: Record<string, string> = {};
-      for (const key in customHeaders) {
-        const value = (customHeaders as Record<string, any>)[key];
-        stringHeaders[key] = String(value);
-      }
-
-      const headers: Record<string, string> = {
-        "Content-Type": "application/json",
-        ...stringHeaders,
-      };
-
-      if (config?.headers) {
-        const configHeaders = config.headers;
-        for (const key in configHeaders) {
-          const value = configHeaders[key];
-          if (value !== null && value !== undefined) {
-            headers[key] = String(value);
-          }
-        }
-      }
-
-      const fullUrl = `${this.axiosInstance.defaults.baseURL}${apiUrl}`;
-      console.log("Fetch fallback URL:", fullUrl);
-
-      const fetchRes = await fetch(fullUrl, {
-        method: "POST",
-        signal: controller.signal,
-        headers,
-        body: JSON.stringify(data),
-      });
-
-      clearTimeout(id);
-
-      if (!fetchRes.ok) {
-        throw new Error(`HTTP ${fetchRes.status}: ${fetchRes.statusText}`);
-      }
-
-      const json = await fetchRes.json();
-      console.log("Fetch RESPONSE == ", JSON.stringify(json));
-
-      // ✅ SỬA: Truyền toàn bộ json thay vì json.error
-      const baseResponse = new BaseResponseModel(json);
-
-      // Kiểm tra lỗi đặc biệt
-      if (baseResponse.hasErrors()) {
-        const errorInfo = baseResponse.errors.find((e: any) =>
-          e.info?.includes("SYS_BANK_INACTIVE")
-        );
-        if (errorInfo) {
-          throw new Error(t("errors.SYS_BANK_INACTIVE"));
-        }
-      }
-
-      return baseResponse;
-    } catch (fetchErr: any) {
-      console.log("Fetch fallback cũng fail:", fetchErr.message);
-      lastError = fetchErr;
-    }
-    */
 
     this.handleApiError(lastError);
   }
