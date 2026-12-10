@@ -1,7 +1,7 @@
 import StorageKey from "@/constants/StorageKey";
 import { Session } from "@/core/api/models/SessionModel";
 import { UserSession } from "@/types/User";
-import { UserCommand, AppInfo } from "@/types/UserCommand";
+import { AppInfo } from "@/types/UserCommand";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from "react-native";
@@ -211,11 +211,6 @@ class StorageService {
       }
     }
     return [];
-  }
-
-  static async getCommandMenu(): Promise<UserCommand[]> {
-    let value = await this.getItem(StorageKey.commandMenu);
-    return value ? JSON.parse(value) as UserCommand[] : [];
   }
 
   static async getBaseURL(): Promise<string> {

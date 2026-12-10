@@ -11,13 +11,6 @@ export const AUTHENTYPE = {
     FACEID: "FACEID",
     SMSOTP: "SMSOTP"
 }
-export const AccountType = {
-    LOANACCOUNT: "LN",
-    DEMANDACCOUNT: "DD",
-    SAVINGACCOUNT: "FD",
-    WALLETACCOUNT: "WAL",
-}
-
 export const ChannelId = {
     Mobile: "MB",
 }

@@ -163,14 +163,6 @@ const WalletListScreen: React.FC<WalletListScreenProps> = ({
     }, 300);
   };
 
-  const handleTransferMoney = () => {
-    setShowActionModal(false);
-    // TODO: Navigate to transfer screen with selectedWallet
-    setTimeout(() => {
-      showNotification("Chức năng chuyển tiền đang được phát triển", "warning");
-    }, 300);
-  };
-
   const handleSetDefault = async () => {
     if (!selectedWallet) return;
     try {
@@ -201,12 +193,6 @@ const WalletListScreen: React.FC<WalletListScreenProps> = ({
         icon: "create-outline",
         label: t("wallet.edit"),
         onPress: handleEditWallet,
-      },
-      {
-        id: "transfer",
-        icon: "swap-horizontal-outline",
-        label: t("wallet.transfer"),
-        onPress: handleTransferMoney,
       },
       {
         id: "delete",

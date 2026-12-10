@@ -20,7 +20,7 @@ const AdvertisementContext = createContext<AdvertisementContextType | undefined>
 );
 
 const ONE_TIME_AD_SCREENS = ["Brand", "Home"];
-const REPEATED_AD_SCREENS = ["LoanProduct", "PromotionScreen"];
+const REPEATED_AD_SCREENS = ["PromotionScreen"];
 
 export const AdvertisementProvider: React.FC<{ children: ReactNode }> = ({
   children,

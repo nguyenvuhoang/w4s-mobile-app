@@ -14,24 +14,24 @@ export default function TrackerLayout() {
       />
 
       {/* tạo ví nợ */}
-      <Stack.Screen
+      {/* <Stack.Screen
         name="create-debt"
         options={{
           presentation: 'modal',
           animation: 'slide_from_right',
           animationDuration: 300,
         }}
-      />
+      /> */}
 
       {/* tạo ví tiết kiệm */}
-      <Stack.Screen
+      {/* <Stack.Screen
         name="create-saving"
         options={{
           presentation: 'modal',
           animation: 'slide_from_right',
           animationDuration: 300,
         }}
-      />
+      /> */}
 
       {/* tạo ví cơ bản */}
       <Stack.Screen

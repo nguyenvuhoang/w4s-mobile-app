@@ -621,9 +621,7 @@ const WALLET_CARD_PEEK = normalize(54);
 
 /** Map wallet type sang label hiển thị tiếng Việt */
 const WALLET_TYPE_LABEL: Record<string, string> = {
-  FIAT: t("wallet.type_fiat_name"),
   TRACKER: t("wallet.type_tracking_name"),
-  DEFI: t("wallet.type_defi_name"),
 };
 
 

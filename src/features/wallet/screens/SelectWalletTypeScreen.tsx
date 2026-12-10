@@ -1,6 +1,5 @@
 import AppHeader from '@/components/base/AppHeader';
 import CustomText from '@/components/base/CustomText';
-import { useNotification } from '@/contexts/NotificationContext';
 import { useAppTheme } from '@/core/theme/ThemeContext';
 import { hp, normalize } from '@/utils/layout';
 import { Ionicons } from '@expo/vector-icons';
@@ -17,7 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from '../styles/SelectWalletTypeScreen.styles';
 
 interface WalletType {
-  id: 'tracking' | 'fiat' | 'defi';
+  id: 'tracking';
   name: string;
   icon: string;
   description: string;
@@ -28,7 +27,6 @@ interface WalletType {
 const SelectWalletTypeScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t } = useTranslation();
-  const { showNotification } = useNotification();
   const [selectedType, setSelectedType] =
     useState<WalletType | null>(null);
 
@@ -38,33 +36,13 @@ const SelectWalletTypeScreen: React.FC = () => {
       name: t('wallet.type_tracking_name'),
       icon: 'wallet-outline',
       description: t('wallet.type_tracking_desc'),
-      // nextRoute: '/(protected)/wallet/tracker/select-subtype',
       nextRoute: '/(protected)/wallet/tracker/create-basic',
-    },
-    {
-      id: 'fiat',
-      name: t('wallet.type_fiat_name'),
-      icon: 'cash-outline',
-      description: t('wallet.type_fiat_desc'),
-      nextRoute: '/(protected)/wallet/create-fiat-wallet',
-    },
-    {
-      id: 'defi',
-      name: t('wallet.type_defi_name'),
-      icon: 'cube-outline',
-      description: t('wallet.type_defi_desc'),
-      nextRoute: '/(protected)/wallet/create-defi-wallet',
     },
   ];
 
   const handleContinue = () => {
     if (!selectedType) return;
-
-    if (selectedType.id === 'tracking') {
-      router.replace(selectedType.nextRoute);
-    } else {
-      showNotification(t('common.feature_developing'), 'warning');
-    }
+    router.replace(selectedType.nextRoute as any);
   };
 
   return (
