@@ -1,19 +1,22 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { AntDesign, MaterialCommunityIcons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useOTAContext } from '../../contexts/OTAContext';
+import { ActivityIndicator, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { useOTAContext } from '@/contexts/OTAContext';
 import { useAppTheme } from '../../core/theme/ThemeContext';
 import { normalize } from '../../utils/layout';
-import CustomButton from '../base/CustomButton';
 import CustomText from '../base/CustomText';
+
+const HIDE_DURATION = 3 * 60 * 1000; // 3 minutes
+const HIDE_TIMESTAMP_KEY = 'updateBannerHideTimestampv2';
 
 const UpdateOtaModal = () => {
     const {
         isOtaUpdateAvailable,
         isOtaDownloading,
         isOtaUpdateReady,
+        startOtaUpdate,
         reloadOtaApp,
         otaPriority
     } = useOTAContext();
@@ -21,15 +24,49 @@ const UpdateOtaModal = () => {
     const [isVisible, setIsVisible] = useState(false);
     const { colors } = useAppTheme();
     const { t } = useTranslation();
-    const insets = useSafeAreaInsets();
 
     useEffect(() => {
-        if (isOtaUpdateAvailable && otaPriority === 'force') {
-            setIsVisible(true);
-        } else {
-            setIsVisible(false);
-        }
+        let timerId: ReturnType<typeof setTimeout> | undefined;
+
+        const checkVisibility = async () => {
+            if (isOtaUpdateAvailable) {
+                if (otaPriority === 'force') {
+                    setIsVisible(true);
+                    return;
+                }
+
+                const hideTimestamp = await AsyncStorage.getItem(HIDE_TIMESTAMP_KEY);
+                if (hideTimestamp) {
+                    const hiddenUntil = parseInt(hideTimestamp, 10);
+                    if (Date.now() < hiddenUntil) {
+                        const timeout = hiddenUntil - Date.now();
+                        timerId = setTimeout(() => setIsVisible(true), timeout);
+                    } else {
+                        setIsVisible(true);
+                    }
+                } else {
+                    setIsVisible(true);
+                }
+            } else {
+                setIsVisible(false);
+            }
+        };
+
+        checkVisibility();
+        return () => {
+            if (timerId) clearTimeout(timerId);
+        };
     }, [isOtaUpdateAvailable, otaPriority]);
+
+    const handleHideBanner = async () => {
+        if (otaPriority === 'force') {
+            return;
+        }
+        const hiddenUntil = Date.now() + HIDE_DURATION;
+        await AsyncStorage.setItem(HIDE_TIMESTAMP_KEY, hiddenUntil.toString());
+        setIsVisible(false);
+        setTimeout(() => setIsVisible(true), HIDE_DURATION);
+    };
 
     const renderContent = () => {
         if (isOtaUpdateReady) {
@@ -44,12 +81,15 @@ const UpdateOtaModal = () => {
                     <CustomText style={[styles.subtitleText, { color: colors.icon }]}>
                         {t("updateBanner.updateReadySubtitle")}
                     </CustomText>
-                    <CustomButton
-                        title={t("updateBanner.restartNow")}
-                        onPress={reloadOtaApp}
+                    <TouchableOpacity
                         style={[styles.updateButton, { backgroundColor: colors.tint }]}
-                        textStyle={[styles.buttonText, { color: '#fff' }]}
-                    />
+                        onPress={reloadOtaApp}
+                        activeOpacity={0.8}
+                    >
+                        <CustomText type="bold" style={styles.buttonText}>
+                            {t("updateBanner.restartNow")}
+                        </CustomText>
+                    </TouchableOpacity>
                 </>
             );
         }
@@ -71,7 +111,28 @@ const UpdateOtaModal = () => {
             );
         }
 
-        return null;
+        return (
+            <>
+                <View style={[styles.iconContainer, { backgroundColor: colors.tint + '1A' }]}>
+                    <MaterialCommunityIcons name="rocket-launch-outline" size={normalize(44)} color={colors.tint} />
+                </View>
+                <CustomText style={styles.titleText}>
+                    {t("updateBanner.newUpdateAvailable")}
+                </CustomText>
+                <CustomText style={[styles.subtitleText, { color: colors.icon }]}>
+                    {t("updateBanner.updateSubtitle")}
+                </CustomText>
+                <TouchableOpacity
+                    style={[styles.updateButton, { backgroundColor: colors.tint }]}
+                    onPress={startOtaUpdate}
+                    activeOpacity={0.8}
+                >
+                    <CustomText type="bold" style={styles.buttonText}>
+                        {t("updateBanner.updateNow")}
+                    </CustomText>
+                </TouchableOpacity>
+            </>
+        );
     };
 
     if (!isVisible) {
@@ -79,27 +140,35 @@ const UpdateOtaModal = () => {
     }
 
     return (
-        <View style={styles.overlay}>
-            <View style={[styles.bannerContainer, { backgroundColor: colors.card }]}>
-                <View style={styles.contentWrapper}>
-                    {renderContent()}
+        <Modal
+            visible={isVisible}
+            transparent
+            animationType="fade"
+            statusBarTranslucent
+            onRequestClose={otaPriority === 'force' ? () => {} : handleHideBanner}
+        >
+            <View style={styles.overlay}>
+                <View style={[styles.bannerContainer, { backgroundColor: colors.card }]}>
+                    {otaPriority !== 'force' && (
+                        <TouchableOpacity onPress={handleHideBanner} style={[styles.closeButton, { backgroundColor: colors.background }]}>
+                            <AntDesign name="close" size={normalize(20)} color={colors.icon} />
+                        </TouchableOpacity>
+                    )}
+                    <View style={styles.contentWrapper}>
+                        {renderContent()}
+                    </View>
                 </View>
             </View>
-        </View>
+        </Modal>
     );
 };
 
 const styles = StyleSheet.create({
     overlay: {
-        position: 'absolute',
-        top: 0,
-        bottom: 0,
-        left: 0,
-        right: 0,
+        flex: 1,
         backgroundColor: 'rgba(0, 0, 0, 0.65)',
         justifyContent: 'center',
         alignItems: 'center',
-        zIndex: 1000,
     },
     bannerContainer: {
         width: '85%',
@@ -140,22 +209,30 @@ const styles = StyleSheet.create({
         paddingHorizontal: normalize(10),
     },
     updateButton: {
-        paddingHorizontal: normalize(20),
-        paddingVertical: normalize(12),
-        height: 'auto',
-        backgroundColor: '#56605c',
-        borderRadius: normalize(30),
         width: '100%',
+        paddingVertical: normalize(13),
+        paddingHorizontal: normalize(20),
+        borderRadius: normalize(30),
         alignItems: 'center',
+        justifyContent: 'center',
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.2,
+        shadowOpacity: 0.15,
         shadowRadius: 5,
         elevation: 3,
     },
     buttonText: {
         fontSize: normalize(15),
-        fontWeight: 'bold',
+        color: '#fff',
+        textAlign: 'center',
+    },
+    closeButton: {
+        position: 'absolute',
+        top: normalize(14),
+        right: normalize(14),
+        padding: normalize(8),
+        zIndex: 1,
+        borderRadius: normalize(20),
     }
 });
 

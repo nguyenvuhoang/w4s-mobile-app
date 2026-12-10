@@ -21,14 +21,23 @@ npx ts-node -r tsconfig-paths/register --project tsconfig.scripts.json ./scripts
 # Update OTA (Do NOT bump version)
 
 ```sh
-eas update --branch production --message "Mess"
+# Normal OTA (all matching runtimeVersion)
+eas update --branch production --message "Update"
 
-# Froce OTA
-//Window
-$env:OTA_PRIORITY="force"; eas update --branch production --message "Froce Update"
-//LINUX
-OTA_PRIORITY=force eas update --branch production --message "Froce Update"
+# Multi-version OTA (target a specific runtimeVersion, e.g. 1.0.8(10008))
+# Windows (PowerShell)
+$env:OTA_RUNTIME_VERSION="1.0.8(10008)"; eas update --branch production --message "Fix bug v1.0.8"; Remove-Item Env:OTA_RUNTIME_VERSION
+# Linux / macOS
+OTA_RUNTIME_VERSION="1.0.8(10008)" eas update --branch production --message "Fix bug v1.0.8"
 
+# Force OTA
+# Windows (PowerShell)
+$env:OTA_PRIORITY="force"; eas update --branch production --message "Force Update"; Remove-Item Env:OTA_PRIORITY
+# Force OTA for a specific runtimeVersion (PowerShell)
+$env:OTA_PRIORITY="force"; $env:OTA_RUNTIME_VERSION="1.0.8(10008)"; eas update --branch production --message "Force Update v1.0.8"; Remove-Item Env:OTA_PRIORITY, Env:OTA_RUNTIME_VERSION
+# Linux / macOS
+OTA_PRIORITY=force eas update --branch production --message "Force Update"
+OTA_PRIORITY=force OTA_RUNTIME_VERSION="1.0.8(10008)" eas update --branch production --message "Force Update v1.0.8"
 ```
 
 # Start app expo
