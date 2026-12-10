@@ -32,6 +32,7 @@ interface GlobalContextType {
   reloadOtaApp: () => Promise<void>;
   otaError: Error | null;
   otaPriority: OTAPriority;
+  checkForOtaUpdates: () => Promise<{ isAvailable: boolean; priority: OTAPriority }>;
 
   unreadTotalCount: number;
   setUnreadTotalCount: (count: number) => void;
@@ -87,6 +88,7 @@ const GlobalContext = createContext<GlobalContextType>({
   reloadOtaApp: async () => {},
   otaError: null,
   otaPriority: "normal",
+  checkForOtaUpdates: async () => ({ isAvailable: false, priority: "normal" as OTAPriority }),
 
   unreadTotalCount: 0,
   setUnreadTotalCount: () => {},
@@ -384,6 +386,7 @@ const GlobalProvider: React.FC<{ children: React.ReactNode }> = ({
       reloadOtaApp: async () => {},
       otaError: null,
       otaPriority: "normal",
+      checkForOtaUpdates: async () => ({ isAvailable: false, priority: "normal" as OTAPriority }),
 
       globalPhone,
       setGlobalPhone,

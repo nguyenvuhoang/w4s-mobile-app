@@ -1,6 +1,6 @@
 import { versionCode, versionName } from "./app-version.json";
 
-export default () => {
+export default ({ config }: { config?: any } = {}) => {
   const buildDate = (() => {
     const now = new Date();
     const day = String(now.getDate()).padStart(2, "0");
@@ -10,16 +10,26 @@ export default () => {
   })();
 
   const isDevSimulator = process.env.EAS_BUILD_PROFILE === "dev-simulator";
+  const runtimeVersion = process.env.OTA_RUNTIME_VERSION || {
+    policy: "nativeVersion",
+  };
+  const otaPriority =
+    process.env.OTA_PRIORITY?.trim().toLowerCase() === "force"
+      ? "force"
+      : "normal";
 
   return {
+    ...config,
     expo: {
+      ...config?.expo,
       platforms: ["ios", "android"],
       name: "W4S Mobile",
       slug: "w4s",
       scheme: "w4s",
       version: versionName,
+      runtimeVersion,
       description:
-        "W4S Mobile is a personal finance management application that helps you track, control, and optimize your cash flow comprehensively, from fiat currency to digital assets and DeFi - all in a single platform.",
+        "W4S Mobile is a personal finance management application that helps you track, control, and optimize your personal cash flow, budgets, and daily expenses in a single platform.",
       orientation: "portrait",
       icon: "./assets/logo/W4S_Icon.png",
       userInterfaceStyle: "automatic",
@@ -63,9 +73,7 @@ export default () => {
               }
             : {}),
         },
-        runtimeVersion: {
-          policy: "nativeVersion",
-        },
+        runtimeVersion,
         bundleIdentifier: "com.w4s.wealth4s.production",
         buildNumber: versionCode.toString(),
         entitlements: {
@@ -104,9 +112,7 @@ export default () => {
             apiKey: "AIzaSyBTcOHf5TBFbPd6jqnz_bBZCG89dcwCB9U",
           },
         },
-        runtimeVersion: {
-          policy: "nativeVersion",
-        },
+        runtimeVersion,
         useNextNotificationsApi: true,
         versionCode: versionCode,
       },
@@ -234,7 +240,7 @@ export default () => {
             "https://play.google.com/store/apps/details?id=com.w4s.wealth4s.production&pcampaignid=web_share",
           huawei: "https://appgallery.huawei.com/#/app/C107689543",
         },
-        hiddenLoginHeader: true,
+        otaPriority,
       },
     },
   };
